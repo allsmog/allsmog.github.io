@@ -228,7 +228,6 @@
     "category": "Symbolic execution",
     "accent": "#7c3aed",
     "language": "C++",
-    "repo": "https://github.com/allsmog/klee-ng",
     "image": "/assets/generated/sean-nejad-klee-ng-symbolic-execution.jpg",
     "visual": "/assets/generated/sean-nejad-klee-ng-symbolic-execution.jpg",
     "topics": [

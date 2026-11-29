@@ -1,6 +1,8 @@
 # allsmog.github.io
 
-Static GitHub Pages portfolio for Sean Nejad / allsmog.
+Sean Nejad’s product security portfolio and project documentation for static analysis, open-source intelligence (OSINT), digital forensics, malware analysis, and applied cryptography.
+
+[Browse the portfolio](https://allsmog.github.io/) · [GitHub profile](https://github.com/allsmog)
 
 The site is generated into committed HTML so GitHub Pages can publish directly
 from the `main` branch root without a framework or build workflow.

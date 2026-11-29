@@ -63,7 +63,7 @@ function tagList(topics, limit = topics.length) {
 }
 
 function projectLink(project, label = "open repository") {
-  return `<a class="text-link" href="${project.repo}">${label}</a>`;
+  return project.repo ? `<a class="text-link" href="${escapeHtml(project.repo)}">${label}</a>` : "";
 }
 
 function filterButtons(domains) {
@@ -330,7 +330,7 @@ function projectPage(project) {
           <p class="identity-handle">// ${escapeHtml(project.language)} · ${escapeHtml(project.category)}</p>
           <p class="identity-line">${escapeHtml(project.description)}</p>
           <div class="identity-links">
-            <a href="${project.repo}">open repository</a>
+            ${project.repo ? `<a href="${escapeHtml(project.repo)}">open repository</a>` : ""}
             <a href="/">all work</a>
           </div>
         </div>
@@ -352,7 +352,7 @@ function projectPage(project) {
           </section>
           <section class="content-block">
             <h2>Related areas</h2>
-            <p>${escapeHtml(project.name)} connects to ${escapeHtml(project.topics.join(", "))}. The source repository carries the code, releases, issues, and documentation trail.</p>
+            <p>${escapeHtml(project.name)} connects to ${escapeHtml(project.topics.join(", "))}.${project.repo ? " The source repository carries the code, releases, issues, and documentation trail." : ""}</p>
           </section>
         </div>
         <aside class="fact-panel" aria-label="${escapeHtml(project.name)} facts">
@@ -360,7 +360,7 @@ function projectPage(project) {
           <dl class="fact-list">
             <div><dt>Domain</dt><dd>${escapeHtml(project.domain)}</dd></div>
             <div><dt>Language</dt><dd>${escapeHtml(project.language)}</dd></div>
-            <div><dt>Repository</dt><dd><a href="${project.repo}">${escapeHtml(project.repo.replace("https://github.com/", ""))}</a></dd></div>
+            ${project.repo ? `<div><dt>Repository</dt><dd><a href="${escapeHtml(project.repo)}">${escapeHtml(project.repo.replace("https://github.com/", ""))}</a></dd></div>` : ""}
             <div><dt>Topics</dt><dd><div class="tag-row">${tagList(project.topics)}</div></dd></div>
           </dl>
         </aside>
@@ -386,7 +386,7 @@ function projectPage(project) {
       description: project.description,
       image: imageObject(project.visual, project.imageAlt, project.imageCaption),
       thumbnailUrl: absolute(project.visual),
-      codeRepository: project.repo,
+      ...(project.repo ? { codeRepository: project.repo } : {}),
       programmingLanguage: project.language,
       author: {
         "@type": "Person",
